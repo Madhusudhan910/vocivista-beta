@@ -1,24 +1,37 @@
-# vocivista.com: beta landing page
+# vocivista.com: beta site
 
-A single static file (`index.html`): no build step, no dependencies except Google Fonts (Sora + Inter).
-It supports light and dark mode (follows the OS) and works from 360 px wide upwards.
+> **Vocivista** · *Hear the engineers. See your future.*
 
-## Before going live
-1. **Connect the waitlist.** Set `WAITLIST_ENDPOINT` at the top of the script in `index.html` to an endpoint that
-   accepts `POST {"email": "..."}` (a form service, a newsletter tool's API or your own small function). Until then,
-   the form says "Sign-ups open soon. The waitlist is not connected yet." It never pretends to save an address.
-2. **Privacy.** If you collect emails from EU visitors, add a privacy notice link next to the form (GDPR).
-3. **Check every claim at launch time** (see BACKLOG.md, "Honest marketing"): the cloud workspace, AI mentor,
-   human mentors and freshness updates must exist when the page goes public, or be marked "coming soon". The
-   code review and the verification panel are labelled as examples.
-4. **Prices** are the launch hypothesis from the backlog (Pro $49, Pro Plus $79, Teams custom). Update them in the
-   `plans` array.
+The public beta site for Vocivista: AI engineering as a game you climb, where every level is real code in your
+own repo. It takes no payments; it shows what's being built, in public, and collects beta sign-ups.
 
-## Deploy (GitHub Pages)
-This repo is served by GitHub Pages from `main` (root), with the custom domain in `CNAME`.
-**Update the site:** edit `index.html`, commit, `git push`. It's live in about a minute.
+- **Live:** https://vocivista.com (GitHub Pages from `main`, root; custom domain via `CNAME`)
+- **What's on the page and why:** [SPEC.md](SPEC.md) · **How to work on it:** [CLAUDE.md](CLAUDE.md) ·
+  **What's left:** [BACKLOG.md](BACKLOG.md)
 
-DNS at the registrar (Hostinger):
+## Files
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site, in one file (HTML, CSS, JS); no build step. Fonts: Archivo + Inter (Google Fonts). Dark theme. |
+| `favicon.svg` | The Rising V logo on a dark tile |
+| `img/inside-*.jpg` | "Look inside" screenshots (early beta, demo progress) |
+| `CNAME` | `vocivista.com` |
+| `.nojekyll` | Serve files as they are |
+
+## Run it locally
+```bash
+python3 -m http.server 5180 --bind 127.0.0.1    # then open http://127.0.0.1:5180/
+```
+Test at desktop, mid-size and phone widths, with Reduce Motion on and off, before pushing.
+**Pushing `main` publishes the site live** within about a minute.
+
+## Beta sign-ups
+The form posts `{"email": "...", "track": "systems|agents|both"}` as JSON to `WAITLIST_ENDPOINT` (near the top of
+the script in `index.html`), with `Accept: application/json`, which works with Formspree and similar. While it's
+empty, the form says "Beta sign-ups open in a few days. Please check back soon." and never pretends to have saved
+an address. To connect it: create a Formspree form, paste its URL into `WAITLIST_ENDPOINT`, test, push.
+
+## Domain and DNS (Hostinger)
 | Type | Name | Value |
 |---|---|---|
 | A | @ | 185.199.108.153 |
@@ -27,9 +40,9 @@ DNS at the registrar (Hostinger):
 | A | @ | 185.199.111.153 |
 | CNAME | www | madhusudhan910.github.io |
 
-Remove the old parking records first. Then turn on "Enforce HTTPS" in the repo's Settings → Pages once the
-certificate is issued.
+HTTPS: a Let's Encrypt certificate through GitHub Pages, with **Enforce HTTPS** on. Leave the Zoho mail records
+(MX/TXT) untouched. Recommended: add GitHub's verified-domain TXT record (Settings → Pages).
 
-## Edit
-Content lives in small arrays in the script (`steps`, `worlds`, `mentor`, `stakes`, `plans`, `faq`). The hero
-illustration is inline SVG in the `.vista` block.
+## Honesty
+Everything not built yet is labelled *Soon*, *Planned* or *In development*; screenshots with demo data say so;
+there's no pricing during the free beta.
