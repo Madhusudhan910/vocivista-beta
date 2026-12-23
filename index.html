@@ -204,6 +204,7 @@ section.band{padding:clamp(80px,10vw,140px) 0;position:relative}
   transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,opacity .35s}
 .feat:hover{transform:translateY(-4px);border-color:#ffffff33}
 .feat.big{grid-column:span 3;min-height:300px}
+.feat.wide{grid-column:1/-1}
 .feat[hidden]{display:none}
 .feat h3{margin:0;font-size:19px}
 .feat p{margin:0;color:var(--muted);font-size:14.5px}
@@ -213,7 +214,7 @@ section.band{padding:clamp(80px,10vw,140px) 0;position:relative}
 .st.built{background:#5fe0a81f;border-color:#5fe0a866;color:var(--ok)}
 .st.next{background:#ff6b3d22;border-color:#ff6b3d77;color:#ffb39a}
 .viz{position:relative;flex:1;min-height:130px;margin-top:10px;border-radius:14px;background:#070b1c99;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
-@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.feat,.feat.big{grid-column:span 1}.feat.big{min-height:280px}}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.feat,.feat.big{grid-column:span 1}.feat.big{min-height:280px}.feat.wide{grid-column:1/-1}}
 @media (max-width:620px){.bento{grid-template-columns:1fr}}
 /* raid */
 .raid{padding:18px;place-items:stretch;align-content:center;gap:14px}
@@ -1079,13 +1080,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   const faq = [
     ['Is Vocivista available now?', 'Vocivista is in early beta and built in public. The learning game and the AI Systems Engineer track are being built first; the cloud workspace and mentors come later. No payments are taken during the beta. Join the beta list to follow along and get early access.'],
-    ['Who is Vocivista for?', 'Working software developers who want to move into AI engineering: building RAG systems, agents, MCP integrations and production AI platforms. It assumes you can already program; it teaches the AI engineering layer.'],
+    ['Who is Vocivista for?', 'Working software developers who want to move into AI engineering: building RAG systems, agents, MCP integrations and production AI platforms. It assumes you can already program; it teaches the AI engineering layer. If you don\'t write code: an AI product and quality track is planned for product managers, QA and operations people. It uses the same project: building golden sets, analysing failures, checking an AI judge against human labels and deciding when a release ships.'],
     ['Will Vocivista be free?', 'The beta is free. After the beta, Vocivista becomes a paid product, and beta testers hear about plans first.'],
     ['Do I need a powerful laptop?', 'No. You work in a starter repository on your own machine with standard Python or TypeScript tooling. A ready-to-code cloud workspace is planned for later.'],
     ['What is the AI mentor?', 'An AI mentor is in development: it will explain your mistakes, give hints when you are stuck and review the commit you submit against what the task asked for. Time with human mentors is planned for later.'],
     ['Which tracks and languages are there?', 'Two tracks are planned. AI Systems Engineer (24 weeks) builds a full AI platform with RAG, agents, MCP and evaluations. AI Agent Developer (16 weeks) builds and ships a production AI agent. Concepts and quizzes are language-neutral, and every task comes in Python or TypeScript. Java is on its way.'],
     ['Can I switch tracks or do both?', 'Yes. Your progress is kept separately for each track.'],
-    ['How is the content made and kept current?', 'Each lesson links to the primary sources it is based on, such as official documentation. A weekly review checks every lesson for outdated versions, dead links and changed practices, and corrections ship as game updates.'],
+    ['How is the content made and kept current?', 'Every fact in a lesson is checked against official documentation before it ships, and every task is proven by running a reference solution in a clean container. A weekly review checks lessons for outdated versions and changed practices, and corrections ship as game updates.'],
     ['How long does it take?', 'AI Systems Engineer is planned for 24 weeks and AI Agent Developer for 16 weeks, at 8 to 10 hours per week. You can go faster; the game shows whether you are ahead of or behind the plan.'],
     ['Can my company buy it for a team?', 'A Teams edition is planned, with a manager dashboard, team leaderboards and roadmaps tailored to your stack. Join the beta list and mention your team.']
   ];
@@ -1148,11 +1149,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     ['Spaced-repetition review', 'Every question gets a due date, so you review right before you would forget.', 'learning', 'planned', 'cards'],
     ['Auto-verified code katas', 'Some levels run your tests. The level passes only when they are green.', 'learning', 'planned', 'tests'],
     ['Interview mode', 'A timed mock system-design interview after each world, scored against a rubric.', 'career', 'planned', 'timer'],
-    ['Socratic boss prep', 'Before a boss, the mentor quizzes you in conversation on everything it covers.', 'mentor', 'next', 'chat']
+    ['Socratic boss prep', 'Before a boss, the mentor quizzes you in conversation on everything it covers.', 'mentor', 'next', 'chat'],
+    ['AI product & quality track', 'For people who don\'t write code: golden sets, error analysis, judge checks and release decisions, on the same project the developers build.', 'career', 'planned', null, 'wide']
   ];
   const bento = $('#bento');
-  bento.innerHTML = FEATURES.map(([t, d, c, st, viz]) => `
-    <article class="feat${viz ? ' big' : ''} rv" data-cat="${c}" style="--c:${CATS[c][1]}">
+  bento.innerHTML = FEATURES.map(([t, d, c, st, viz, wide]) => `
+    <article class="feat${viz ? ' big' : ''}${wide ? ' wide' : ''} rv" data-cat="${c}" style="--c:${CATS[c][1]}">
       <div class="top"><span class="cat">${CATS[c][0]}</span><span class="st ${st}">${STATUS[st]}</span></div>
       <h3>${t}</h3><p>${d}</p>${viz ? VIZ[viz] : ''}
     </article>`).join('');
