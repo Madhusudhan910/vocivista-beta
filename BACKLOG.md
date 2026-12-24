@@ -1,5 +1,9 @@
 # BACKLOG: vocivista.com
 
+- [ ] **Search Console and Bing Webmaster Tools (owner):** verify vocivista.com as a Domain property (DNS TXT at
+      Hostinger), submit `https://vocivista.com/sitemap.xml`, request indexing; import into Bing from Google
+- [ ] **SEO, later:** a page per track (each with its own title and URL) once the outlines are real; render the
+      roadmap cards and Look-inside screens in HTML too
 - [ ] **Security:** add the GitHub Pages verified-domain TXT record for vocivista.com (Settings → Pages → Add a
       verified domain), so nobody else can claim the domain on GitHub
 - [ ] **Recruit testers:** share the site with 10–20 developers (LinkedIn, r/ExperiencedDevs, Discord) once the
@@ -17,7 +21,6 @@
 - [ ] **Rename AI Quest → Vocivista** in the screenshots after the trademark check
 - [ ] **Private repo:** upgrade to GitHub Pro (about $4/month) to keep Pages with a private repo; until then the
       repo stays public
-- [ ] Social preview: Open Graph / Twitter card image and meta tags
 - [ ] Mid-size windows (~850 px): the mountain peak sits behind the hero description; consider shifting the camera
       or adding a stronger scrim
 - [ ] Track 2 (AI Agent Developer) world copy, once its outline is real
