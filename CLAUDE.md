@@ -8,6 +8,8 @@ notes, emails or secrets here.
 - `index.html`: the whole site (HTML, CSS and JS inline, no build step)
 - `favicon.svg`: the Rising V on a dark tile
 - `img/inside-*.jpg`: the "Look inside" product screenshots
+- `img/og.jpg`: the 1200×630 social preview (a screenshot of the hero; re-shoot it when the hero changes)
+- `robots.txt`, `sitemap.xml`: for search engines; bump `<lastmod>` in the sitemap when the page changes
 - `CNAME`: `vocivista.com`
 - `.nojekyll`
 - `SPEC.md`, `BACKLOG.md`
@@ -25,6 +27,8 @@ notes, emails or secrets here.
 - After pushing, check the Pages build: `gh api repos/Madhusudhan910/vocivista-beta/pages/builds/latest`.
 
 ## Rules
+- **SEO:** the FAQ, the mentor list and the default route's cards are written in the HTML, not built by JS, so
+  crawlers that don't run JS see them. The FAQ's JSON-LD (`FAQPage`) must match the visible FAQ word for word.
 - **Honest marketing:** label unbuilt features *Soon*, *Planned* or *In development*; say so when screenshots show
   demo data. No "built by top engineers" claim until named reviewers exist. **No pricing on the site** during
   the free beta.
